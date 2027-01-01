@@ -1,11 +1,19 @@
-<div align="center">
+# Project Video Editor — PWA starter
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+این پوشه یک نمونه اولیه وب قابل نصب (PWA) است، نه نسخه کامل ویرایشگر.
 
-  <h1>Built with AI Studio</h2>
+## نصب روی گوشی اندروید
+1. این پوشه را روی یک میزبان استاتیک با HTTPS منتشر کن (برای مثال GitHub Pages یا یک هاست استاتیک).
+2. آدرس HTTPS را در Google Chrome اندروید باز کن.
+3. از منوی سه‌نقطه Chrome گزینه Install app یا Add to Home screen را انتخاب کن.
+4. اگر گزینه نصب ظاهر نشد، صفحه را دوباره بارگذاری کن و از منوی Chrome بررسی کن.
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+محدودیت: باز کردن `index.html` از داخل ZIP یا فایل‌منیجر به‌تنهایی PWA را نصب نمی‌کند؛ Service Worker و نصب PWA به HTTPS (یا localhost) نیاز دارند.
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## امکانات فعلی
+- رابط عمودی مناسب گوشی
+- انتخاب و پخش ویدئوی محلی در مرورگر
+- manifest، آیکون و service worker برای قابلیت نصب/کش آفلاین پوسته
 
-</div>
+## هنوز پیاده‌سازی نشده
+برش واقعی، split، چندلایه، افکت‌های پردازشی، پروژه‌سازی پایدار و خروجی گرفتن. این‌ها باید جداگانه توسعه و روی گوشی‌های مختلف تست شوند.

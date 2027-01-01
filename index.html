@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#111827">
+  <meta name="description" content="Project Video Editor - ویرایشگر ویدئوی موبایل">
+  <title>Project Video Editor</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <style>
+    :root{color-scheme:dark;--bg:#0b1020;--panel:#151d30;--muted:#9aa8c2;--accent:#8b5cf6;--line:#28334b}
+    *{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#111a31,#080c17 65%);color:#f7f8fc;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+    header{padding:18px 18px 10px;display:flex;align-items:center;justify-content:space-between;gap:12px}h1{font-size:20px;margin:0}small,.muted{color:var(--muted)}
+    .wrap{max-width:560px;margin:auto;padding:8px 14px 32px}.hero{background:linear-gradient(135deg,#33205e,#18294c);border:1px solid #514078;border-radius:22px;padding:20px;margin:12px 0 16px}
+    .hero h2{margin:0 0 8px;font-size:21px}.hero p{margin:0;color:#d5d9e8;line-height:1.7;font-size:13px}
+    button,.pick{border:0;border-radius:14px;background:var(--accent);color:white;padding:13px 16px;font:inherit;font-weight:650;cursor:pointer}
+    .secondary{background:#26334e}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:15px;margin:12px 0}
+    .preview{aspect-ratio:16/10;background:#070b14;border:1px dashed #46516b;border-radius:15px;display:grid;place-items:center;overflow:hidden;color:var(--muted);margin-top:12px}
+    video{width:100%;height:100%;object-fit:contain;background:#000}.section-title{font-size:15px;margin:4px 0 10px}.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tool{background:#202b42;border:1px solid #34415d;border-radius:13px;padding:12px 5px;text-align:center;font-size:12px;color:#dce4f5}
+    .timeline{height:62px;border-radius:12px;background:repeating-linear-gradient(90deg,#263754 0 42px,#314768 42px 44px);border:1px solid #40506d;margin-top:10px;display:flex;align-items:center;justify-content:center;color:#d5dced;font-size:12px}
+    footer{text-align:center;color:#7886a1;font-size:11px;padding:18px 0}.install-hint{font-size:12px;color:#cbd5e1;line-height:1.7}
+    input[type=file]{display:none}
+  </style>
+</head>
+<body>
+  <header><div><h1>Project Video Editor</h1><small>ویرایشگر ویدئوی همراه شما</small></div><span aria-hidden="true" style="font-size:25px">✦</span></header>
+  <main class="wrap">
+    <section class="hero">
+      <h2>ایده‌هات رو تدوین کن</h2>
+      <p>نسخه آزمایشی تحت وب؛ قابل نصب از Chrome و آماده برای توسعه مرحله‌به‌مرحله.</p>
+      <div class="row" style="margin-top:16px">
+        <label class="pick" for="videoFile">＋ انتخاب ویدئو</label>
+        <button class="secondary" id="installBtn" hidden>نصب برنامه</button>
+      </div>
+    </section>
+    <section class="card">
+      <div class="section-title">پیش‌نمایش</div>
+      <div class="preview" id="preview">هنوز ویدئویی انتخاب نشده</div>
+      <div class="row" style="justify-content:center;margin-top:12px">
+        <button class="secondary" id="playBtn">▶ پخش / توقف</button>
+        <button class="secondary" id="clearBtn">پاک کردن</button>
+      </div>
+    </section>
+    <section class="card">
+      <div class="section-title">ابزارهای تدوین</div>
+      <div class="tools">
+        <div class="tool">✂️<br>برش</div><div class="tool">⏱️<br>سرعت</div><div class="tool">🎨<br>رنگ</div>
+        <div class="tool">🔊<br>صدا</div><div class="tool">T<br>متن</div><div class="tool">◈<br>افکت</div>
+      </div>
+      <div class="timeline">تایم‌لاین آزمایشی</div>
+      <p class="install-hint">ابزارهای بالا در این نسخه نمایشی هستند و هنوز عملیات تدوین و خروجی‌گیری واقعی انجام نمی‌دهند.</p>
+    </section>
+    <section class="card">
+      <div class="section-title">نصب روی گوشی</div>
+      <p class="install-hint">پس از انتشار این نسخه روی یک آدرس امن HTTPS، در Chrome منوی ⋮ را باز کن و «Install app» یا «افزودن به صفحه اصلی» را بزن. نصب از فایل ZIP به‌تنهایی ممکن نیست.</p>
+    </section>
+    <input id="videoFile" type="file" accept="video/*">
+    <footer>Project Video Editor · نسخه آزمایشی وب</footer>
+  </main>
+<script>
+const input=document.getElementById('videoFile'), preview=document.getElementById('preview');
+let currentUrl=null;
+input.addEventListener('change',()=>{const file=input.files?.[0];if(!file)return;if(currentUrl)URL.revokeObjectURL(currentUrl);currentUrl=URL.createObjectURL(file);preview.innerHTML='';const v=document.createElement('video');v.src=currentUrl;v.controls=true;v.playsInline=true;preview.appendChild(v)});
+document.getElementById('playBtn').addEventListener('click',()=>{const v=preview.querySelector('video');if(!v)return;if(v.paused)v.play();else v.pause()});
+document.getElementById('clearBtn').addEventListener('click',()=>{if(currentUrl)URL.revokeObjectURL(currentUrl);currentUrl=null;input.value='';preview.textContent='هنوز ویدئویی انتخاب نشده'});
+let deferredPrompt;
+const installBtn=document.getElementById('installBtn');
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;installBtn.hidden=false});
+installBtn.addEventListener('click',async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;installBtn.hidden=true});
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>
